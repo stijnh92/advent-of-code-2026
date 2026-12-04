@@ -1,14 +1,7 @@
 
 def part_one():
-    matrix = []
     total_squares = 0
-
-    with open('input.txt') as f:
-        for line in f.readlines():
-            matrix.append(list(line.strip()))
-
     for row_nr, row in enumerate(matrix):
-        
         for col_nr, char in enumerate(row):
             pair_found_for_tree = False
 
@@ -41,12 +34,37 @@ def part_one():
     return total_squares
 
 
+
+def part_two():
+    total_squares = 0
+    rows = len(matrix)
+    columns = len(matrix[0])
+
+    for row_nr in range(0, rows):
+        for col_nr in range(0, columns):
+            d = 1
+            while row_nr + d < rows and col_nr + d < columns:
+                for x in range(0, d):
+                    if (
+                        is_tree(matrix[row_nr][col_nr + x]) 
+                        and is_tree(matrix[row_nr + x][col_nr + d]) 
+                        and is_tree(matrix[row_nr + d][col_nr + d - x]) 
+                        and is_tree(matrix[row_nr + d - x][col_nr])
+                    ):
+                        total_squares += 1
+                d += 1
+
+    return total_squares
+
+
 def is_tree(character):
     return character == "#"
 
-
-def part_two():
-    return
-
 if __name__ == '__main__':
+    matrix = []
+    with open('input.txt') as f:
+        for line in f.readlines():
+            matrix.append(list(line.strip()))
+
     print('part one:', part_one())
+    print('part two:', part_two())
